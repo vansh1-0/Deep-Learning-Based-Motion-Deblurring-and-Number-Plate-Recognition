@@ -1,0 +1,50 @@
+{
+  "image": "C:\\Users\\vansh\\Downloads\\ANPR_Video_System\\anpr_build\\outputs\\web_uploads\\Cars14_png.rf.34ccfe292fd632c9150f8c929263f363_4c68e6e6.jpg",
+  "detections": [
+    {
+      "plate": "ALR486",
+      "ocr_confidence": 0.8665937505114931,
+      "detection_confidence": 0.8594437837600708,
+      "bbox": [
+        243,
+        534,
+        727,
+        692
+      ],
+      "support": 5,
+      "status": "recognized",
+      "enhancement_method": "not_needed",
+      "predictions": [
+        {
+          "text": "ALR486",
+          "confidence": 0.6545845951143588,
+          "variant": "original"
+        },
+        {
+          "text": "ALR486",
+          "confidence": 0.5684683595305611,
+          "variant": "original_upscaled"
+        },
+        {
+          "text": "ALR486",
+          "confidence": 0.8119149710957794,
+          "variant": "clahe"
+        },
+        {
+          "text": "ALR486",
+          "confidence": 0.8631042693467765,
+          "variant": "sharpened"
+        },
+        {
+          "text": "ALR485",
+          "confidence": 0.743177840322171,
+          "variant": "otsu"
+        }
+      ],
+      "paths": {
+        "original_crop": "C:\\Users\\vansh\\Downloads\\ANPR_Video_System\\anpr_build\\outputs\\image_crops\\Cars14_png.rf.34ccfe292fd632c9150f8c929263f363_4c68e6e6_plate_1.jpg",
+        "visualization": "C:\\Users\\vansh\\Downloads\\ANPR_Video_System\\anpr_build\\outputs\\image_visualizations\\Cars14_png.rf.34ccfe292fd632c9150f8c929263f363_4c68e6e6_result.jpg"
+      }
+    }
+  ]
+}

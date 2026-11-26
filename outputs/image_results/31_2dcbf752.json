@@ -1,0 +1,65 @@
+{
+  "image": "C:\\Users\\vansh\\Downloads\\ANPR_Video_System\\anpr_build\\outputs\\web_uploads\\31_2dcbf752.jpg",
+  "detections": [
+    {
+      "plate": "0532",
+      "ocr_confidence": 1.0,
+      "detection_confidence": 0.6688020825386047,
+      "bbox": [
+        132,
+        189,
+        175,
+        236
+      ],
+      "support": 5,
+      "status": "recognized",
+      "enhancement_method": "not_needed",
+      "predictions": [
+        {
+          "text": "0532",
+          "confidence": 0.14344239234924316,
+          "variant": "original"
+        },
+        {
+          "text": "PE",
+          "confidence": 0.8866666713466987,
+          "variant": "original_upscaled"
+        },
+        {
+          "text": "0532",
+          "confidence": 0.9923102259635925,
+          "variant": "original_upscaled"
+        },
+        {
+          "text": "PE",
+          "confidence": 0.8731755345030021,
+          "variant": "clahe"
+        },
+        {
+          "text": "0532",
+          "confidence": 0.9987743496894836,
+          "variant": "clahe"
+        },
+        {
+          "text": "PE",
+          "confidence": 0.9213854191646687,
+          "variant": "sharpened"
+        },
+        {
+          "text": "0532",
+          "confidence": 0.9924095460191492,
+          "variant": "sharpened"
+        },
+        {
+          "text": "0532",
+          "confidence": 0.9375321493443451,
+          "variant": "adaptive"
+        }
+      ],
+      "paths": {
+        "original_crop": "C:\\Users\\vansh\\Downloads\\ANPR_Video_System\\anpr_build\\outputs\\image_crops\\31_2dcbf752_plate_1.jpg",
+        "visualization": "C:\\Users\\vansh\\Downloads\\ANPR_Video_System\\anpr_build\\outputs\\image_visualizations\\31_2dcbf752_result.jpg"
+      }
+    }
+  ]
+}

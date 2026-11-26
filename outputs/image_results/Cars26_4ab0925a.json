@@ -1,0 +1,80 @@
+{
+  "image": "C:\\Users\\vansh\\Desktop\\Sem 7 Minor Project\\ANPR_Video_System\\anpr_build\\outputs\\web_uploads\\Cars26_4ab0925a.png",
+  "detections": [
+    {
+      "plate": "FV1232",
+      "ocr_confidence": 0.2510242897879783,
+      "detection_confidence": 0.7635447382926941,
+      "bbox": [
+        259,
+        185,
+        318,
+        215
+      ],
+      "support": 2,
+      "status": "recognized",
+      "enhancement_method": "not_needed",
+      "predictions": [
+        {
+          "text": "JZQ8",
+          "confidence": 0.43654730916023254,
+          "variant": "original"
+        },
+        {
+          "text": "FV1232",
+          "confidence": 0.6095863255454809,
+          "variant": "original"
+        },
+        {
+          "text": "MIZI08",
+          "confidence": 0.19858265136577946,
+          "variant": "original_upscaled"
+        },
+        {
+          "text": "F732",
+          "confidence": 0.37372660636901855,
+          "variant": "original_upscaled"
+        },
+        {
+          "text": "JZ08",
+          "confidence": 0.23381614685058594,
+          "variant": "clahe"
+        },
+        {
+          "text": "6232",
+          "confidence": 0.35284021496772766,
+          "variant": "clahe"
+        },
+        {
+          "text": "ITZQ8",
+          "confidence": 0.12887957370409667,
+          "variant": "sharpened"
+        },
+        {
+          "text": "632",
+          "confidence": 0.19814453341509153,
+          "variant": "sharpened"
+        },
+        {
+          "text": "I778",
+          "confidence": 0.4953174293041229,
+          "variant": "adaptive"
+        },
+        {
+          "text": "FT132",
+          "confidence": 0.25488917973880604,
+          "variant": "adaptive"
+        },
+        {
+          "text": "03A",
+          "confidence": 0.17482429871985775,
+          "variant": "otsu"
+        }
+      ],
+      "paths": {
+        "original_crop": "C:\\Users\\vansh\\Desktop\\Sem 7 Minor Project\\ANPR_Video_System\\anpr_build\\outputs\\image_crops\\Cars26_4ab0925a_plate_1.jpg",
+        "visualization": "C:\\Users\\vansh\\Desktop\\Sem 7 Minor Project\\ANPR_Video_System\\anpr_build\\outputs\\image_visualizations\\Cars26_4ab0925a_result.jpg"
+      }
+    }
+  ]
+}

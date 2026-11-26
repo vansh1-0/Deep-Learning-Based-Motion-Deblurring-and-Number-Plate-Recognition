@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>Platewise · Intelligent ANPR</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      color-scheme: dark;
+      --ink: #f4f7fb;
+      --muted: #8e9caf;
+      --line: rgba(154, 174, 201, .16);
+      --panel: rgba(15, 28, 47, .75);
+      --panel-solid: #0f1c2f;
+      --accent: #8ff1c5;
+      --accent-strong: #45d69c;
+      --blue: #8bb7ff;
+      --danger: #ff9b9b;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 9% 0%, rgba(69, 214, 156, .14), transparent 30rem),
+        radial-gradient(circle at 94% 14%, rgba(139, 183, 255, .15), transparent 28rem),
+        #08111f;
+    }
+    body::before {
+      position: fixed; inset: 0; pointer-events: none; content: "";
+      opacity: .22;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+    main { width: min(1160px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 70px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 68px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(143,241,197,.4); border-radius: 11px; color: var(--accent); background: rgba(143,241,197,.08); }
+    .brand-mark svg { width: 19px; }
+    .brand span { font-size: 1.05rem; }
+    .status { display: flex; align-items: center; gap: 9px; color: var(--muted); font: 500 .72rem "DM Mono", monospace; letter-spacing: .05em; text-transform: uppercase; }
+    .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-strong); box-shadow: 0 0 14px var(--accent-strong); }
+    .eyebrow { color: var(--accent); font: 500 .73rem "DM Mono", monospace; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { max-width: 700px; margin: 15px 0 17px; font-size: clamp(2.7rem, 6vw, 5.4rem); line-height: .98; letter-spacing: -.075em; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .intro { max-width: 610px; margin: 0; color: var(--muted); font-size: 1.02rem; line-height: 1.75; }
+    .upload-panel { position: relative; overflow: hidden; margin-top: 43px; padding: 9px; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); box-shadow: 0 28px 90px rgba(0,0,0,.22); backdrop-filter: blur(20px); }
+    .upload-panel::after { position: absolute; top: -80px; right: -80px; width: 190px; height: 190px; content: ""; border-radius: 50%; background: rgba(143,241,197,.08); filter: blur(2px); }
+    .drop-zone { position: relative; z-index: 1; display: flex; align-items: center; gap: 19px; min-height: 164px; padding: 28px 31px; border: 1px dashed rgba(143,241,197,.34); border-radius: 17px; background: linear-gradient(110deg, rgba(143,241,197,.055), rgba(139,183,255,.035)); transition: .2s ease; }
+    .drop-zone.dragging, .drop-zone:hover { border-color: var(--accent); background-color: rgba(143,241,197,.1); transform: translateY(-1px); }
+    .upload-icon { display: grid; flex: 0 0 52px; place-items: center; width: 52px; height: 52px; border-radius: 15px; color: var(--accent); background: rgba(143,241,197,.1); }
+    .upload-icon svg { width: 24px; }
+    .drop-copy { flex: 1; }
+    .drop-copy strong { display: block; margin-bottom: 6px; font-size: 1rem; }
+    .drop-copy span, .hint { color: var(--muted); font-size: .82rem; }
+    .file-name { display: block; min-height: 20px; margin-top: 8px; color: var(--accent); font: .75rem "DM Mono", monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .choose-btn, button { border: 0; border-radius: 11px; padding: 13px 19px; font: 700 .82rem "Manrope", sans-serif; cursor: pointer; transition: .2s ease; }
+    .choose-btn { flex: 0 0 auto; color: #07191a; background: var(--accent); box-shadow: 0 8px 22px rgba(69,214,156,.17); }
+    .choose-btn:hover, button:hover { background: #b7f9dc; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(69,214,156,.24); }
+    .upload-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 15px 13px 5px; }
+    .hint { padding-left: 5px; font-size: .72rem; }
+    button { display: inline-flex; align-items: center; gap: 9px; color: #07191a; background: var(--accent); }
+    button svg { width: 15px; }
+    button:disabled { opacity: .55; cursor: wait; transform: none; }
+    .error { display: flex; gap: 10px; margin-top: 18px; padding: 14px 17px; border: 1px solid rgba(255,155,155,.22); border-radius: 12px; color: var(--danger); background: rgba(127,29,29,.22); font-size: .86rem; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 67px 0 18px; }
+    h2 { margin: 0; font-size: 1.5rem; letter-spacing: -.04em; }
+    .processed { color: var(--muted); font: .7rem "DM Mono", monospace; }
+    .results { display: grid; gap: 17px; }
+    .empty { padding: 42px; border: 1px solid var(--line); border-radius: 18px; color: var(--muted); text-align: center; background: var(--panel); }
+    .card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 43%); gap: 27px; padding: 15px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); box-shadow: 0 14px 40px rgba(0,0,0,.12); }
+    .card-info { padding: 16px 13px; }
+    .card-label { color: var(--muted); font: .68rem "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .plate { margin: 10px 0 25px; color: var(--ink); font: 500 clamp(2.2rem, 5vw, 3.6rem) "DM Mono", monospace; letter-spacing: .08em; }
+    .plate.unreadable { color: var(--muted); font-size: 1.7rem; letter-spacing: .02em; }
+    .badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid rgba(143,241,197,.19); border-radius: 30px; color: var(--accent); background: rgba(143,241,197,.08); font-size: .7rem; font-weight: 700; }
+    .badge::before { width: 6px; height: 6px; content: ""; border-radius: 50%; background: currentColor; }
+    .badge.failed { border-color: rgba(255,155,155,.2); color: var(--danger); background: rgba(255,155,155,.06); }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 29px; }
+    .metric { padding: 13px 12px; border: 1px solid var(--line); border-radius: 11px; background: rgba(4,13,25,.28); }
+    .metric small { display: block; margin-bottom: 7px; color: var(--muted); font-size: .64rem; }
+    .metric strong { font: 500 1rem "DM Mono", monospace; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    a.action { color: var(--blue); font-size: .76rem; font-weight: 700; text-decoration: none; }
+    a.action:hover { color: var(--accent); }
+    .visual { min-height: 250px; overflow: hidden; border-radius: 13px; background: #050c17; }
+    .visual img { display: block; width: 100%; height: 100%; min-height: 250px; object-fit: cover; object-position: center; }
+    footer { margin-top: 66px; color: #617086; font: .68rem "DM Mono", monospace; letter-spacing: .04em; text-align: center; }
+    @media (max-width: 700px) {
+      main { width: min(100% - 25px, 560px); padding-top: 22px; }
+      .topbar { margin-bottom: 51px; }
+      .status { display: none; }
+      h1 { font-size: 3.4rem; }
+      .drop-zone { display: block; padding: 24px; text-align: center; }
+      .upload-icon { margin: 0 auto 17px; }
+      .choose-btn { display: inline-block; margin-top: 18px; }
+      .upload-footer { display: block; padding: 14px 10px 5px; }
+      .hint { display: block; margin-bottom: 13px; text-align: center; }
+      button { justify-content: center; width: 100%; }
+      .section-heading { display: block; }
+      .processed { display: block; margin-top: 8px; }
+      .card { grid-template-columns: 1fr; gap: 8px; }
+      .visual { order: -1; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .metric:last-child { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5"/><path d="M7 9h10v6H7zM9 17h6"/></svg></div>
+      <span>platewise</span>
+    </div>
+    <div class="status"><i></i> ANPR engine online</div>
+  </header>
+
+  <section>
+    <div class="eyebrow">Intelligent vehicle recognition</div>
+    <h1>Read the road<br><em>with clarity.</em></h1>
+    <p class="intro">Upload a vehicle image or video and let the detection, restoration, and OCR pipeline turn every plate into actionable evidence.</p>
+  </section>
+
+  <section class="upload-panel">
+    <form method="post" enctype="multipart/form-data" id="scan-form">
+      <div class="drop-zone" id="drop-zone">
+        <div class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></div>
+        <div class="drop-copy">
+          <strong>Drop your media here</strong>
+          <span>or browse from your device · JPG, PNG, MP4, MOV and more</span>
+          <span class="file-name" id="file-name">No file selected</span>
+        </div>
+        <label class="choose-btn" for="media">Choose file</label>
+        <input id="media" type="file" name="media" accept="image/*,video/*" required>
+      </div>
+      <div class="upload-footer">
+        <span class="hint">Maximum upload size · 250 MB</span>
+        <button type="submit" id="scan-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>Scan media</span></button>
+      </div>
+    </form>
+  </section>
+
+  {% if error %}<div class="error"><span>!</span>{{ error }}</div>{% endif %}
+
+  {% if results is not none %}
+  <section>
+    <div class="section-heading">
+      <h2>Scan results</h2>
+      {% if filename %}<span class="processed">PROCESSED · {{ filename }}</span>{% endif %}
+    </div>
+    <div class="results">
+      {% if not results %}<div class="empty">No license plates were detected in this file.</div>{% endif %}
+      {% for result in results %}
+      <article class="card">
+        <div class="card-info">
+          <div class="card-label">Detected plate</div>
+          <div class="plate {% if not result.plate %}unreadable{% endif %}">{{ result.plate or "UNREADABLE" }}</div>
+          <span class="badge {% if not result.plate %}failed{% endif %}">{{ "Verified by consensus" if result.plate else "OCR needs review" }}</span>
+          <div class="metrics">
+            <div class="metric"><small>OCR confidence</small><strong>{{ "%.1f"|format((result.ocr_confidence|float) * 100) }}%</strong></div>
+            <div class="metric"><small>Detection</small><strong>{{ "%.1f"|format((result.detection_confidence|float) * 100) }}%</strong></div>
+            <div class="metric"><small>Enhancement</small><strong>{{ result.enhancement_method|default("—")|replace("_", " ") }}</strong></div>
+          </div>
+          <div class="card-actions">
+            {% if result.paths.original_crop %}<a class="action" href="{{ result.paths.original_crop }}" download>↓ Download crop</a>{% endif %}
+            {% if result.paths.enhanced_crop %}<a class="action" href="{{ result.paths.enhanced_crop }}" download>↓ Download enhanced</a>{% endif %}
+          </div>
+        </div>
+        {% if result.paths.visualization %}<div class="visual"><img src="{{ result.paths.visualization }}" alt="Annotated detection for {{ result.plate or 'unreadable plate' }}"></div>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  <footer>PLATEWISE · COMPUTER VISION FOR THE REAL WORLD</footer>
+</main>
+<script>
+  const input = document.getElementById("media");
+  const drop = document.getElementById("drop-zone");
+  const fileName = document.getElementById("file-name");
+  const form = document.getElementById("scan-form");
+  const button = document.getElementById("scan-button");
+  function updateFile() {
+    fileName.textContent = input.files.length ? input.files[0].name : "No file selected";
+  }
+  input.addEventListener("change", updateFile);
+  ["dragenter", "dragover"].forEach(event => drop.addEventListener(event, e => { e.preventDefault(); drop.classList.add("dragging"); }));
+  ["dragleave", "drop"].forEach(event => drop.addEventListener(event, e => { e.preventDefault(); drop.classList.remove("dragging"); }));
+  drop.addEventListener("drop", e => { if (e.dataTransfer.files.length) { input.files = e.dataTransfer.files; updateFile(); } });
+  form.addEventListener("submit", () => { button.disabled = true; button.querySelector("span").textContent = "Processing…"; });
+</script>
+</body>
+</html>

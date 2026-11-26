@@ -1,0 +1,29 @@
+# Core
+numpy>=1.26,<3
+opencv-python>=4.10,<5
+Pillow>=10.4,<12
+PyYAML>=6.0.1,<7
+pandas>=2.2,<3
+matplotlib>=3.9,<4
+scikit-image>=0.24,<1
+imagehash>=4.3,<5
+ultralytics>=8.4.120,<9
+
+# OCR: default backend
+EasyOCR>=1.7.2,<2
+pytesseract>=0.3.13,<0.4
+
+# Optional deep-learning enhancement (Real-ESRGAN)
+# If installation is problematic on your platform, the pipeline falls back safely
+# to conventional enhancement and reports that deep restoration was unavailable.
+realesrgan>=0.3.0,<0.4
+basicsr>=1.4.2,<1.5
+
+# Notebook / tests
+jupyterlab>=4.3,<5
+nbformat>=5.10,<6
+pytest>=8.3,<9
+Flask>=3.1,<4
+
+# Optional Kaggle download helper
+kagglehub>=0.3.6,<1

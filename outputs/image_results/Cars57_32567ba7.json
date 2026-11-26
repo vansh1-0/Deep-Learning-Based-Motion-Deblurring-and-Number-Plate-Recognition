@@ -1,0 +1,55 @@
+{
+  "image": "C:\\Users\\vansh\\Desktop\\Sem 7 Minor Project\\ANPR_Video_System\\anpr_build\\outputs\\web_uploads\\Cars57_32567ba7.png",
+  "detections": [
+    {
+      "plate": "BKML324",
+      "ocr_confidence": 0.27447199503516295,
+      "detection_confidence": 0.7589174509048462,
+      "bbox": [
+        272,
+        164,
+        321,
+        190
+      ],
+      "support": 4,
+      "status": "recognized",
+      "enhancement_method": "not_needed",
+      "predictions": [
+        {
+          "text": "BXLM324",
+          "confidence": 0.20709188970130551,
+          "variant": "original"
+        },
+        {
+          "text": "IBKHLA3241",
+          "confidence": 0.11753974765616022,
+          "variant": "original_upscaled"
+        },
+        {
+          "text": "JBKMLF324",
+          "confidence": 0.15815687835927525,
+          "variant": "clahe"
+        },
+        {
+          "text": "BKML324",
+          "confidence": 0.609181068230672,
+          "variant": "sharpened"
+        },
+        {
+          "text": "BKM3241",
+          "confidence": 0.17096568232911744,
+          "variant": "adaptive"
+        },
+        {
+          "text": "BKM3241",
+          "confidence": 0.5760379220482436,
+          "variant": "otsu"
+        }
+      ],
+      "paths": {
+        "original_crop": "C:\\Users\\vansh\\Desktop\\Sem 7 Minor Project\\ANPR_Video_System\\anpr_build\\outputs\\image_crops\\Cars57_32567ba7_plate_1.jpg",
+        "visualization": "C:\\Users\\vansh\\Desktop\\Sem 7 Minor Project\\ANPR_Video_System\\anpr_build\\outputs\\image_visualizations\\Cars57_32567ba7_result.jpg"
+      }
+    }
+  ]
+}

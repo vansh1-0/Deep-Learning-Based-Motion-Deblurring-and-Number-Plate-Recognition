@@ -1,0 +1,7 @@
+path: C:/Users/vansh/Downloads/ANPR_Video_System/anpr_build/data/processed/license_plate_yolo
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: license_plate
+nc: 1

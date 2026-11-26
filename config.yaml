@@ -1,0 +1,82 @@
+seed: 42
+
+paths:
+  dataset_root: data/raw/car-plate-detection
+  prepared_root: data/processed/license_plate_yolo
+  detector_weights: models/detector/best.pt
+  output_root: outputs
+  restoration_weights: models/restoration
+
+video:
+  sample_rate: 5
+  max_frames: 1000
+  resize_width: 1280
+  min_detection_gap: 1
+
+detector:
+  model: yolo26n.pt
+  image_size: 640
+  confidence_threshold: 0.35
+  iou_threshold: 0.50
+  device: auto
+
+frame_quality:
+  blur_threshold_good: 120.0
+  blur_threshold_usable: 45.0
+  min_plate_area_ratio: 0.0008
+  ideal_plate_area_ratio: 0.02
+  min_aspect_ratio: 1.5
+  max_aspect_ratio: 8.0
+  weights:
+    detection: 0.24
+    sharpness: 0.25
+    size: 0.16
+    contrast: 0.10
+    exposure: 0.08
+    geometry: 0.07
+    ocr: 0.10
+
+ocr:
+  backend: easyocr
+  languages: [en]
+  confidence_threshold: 0.35
+  allowlist: ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
+  min_length: 3
+  max_length: 12
+  run_on_top_k_frames: 12
+  use_preprocessing_variants: true
+  substitutions:
+    enabled: true
+    # Applied only as alternatives during consensus; never blindly to final text.
+    O: [0]
+    I: [1]
+    B: [8]
+    S: [5]
+
+enhancement:
+  enabled: true
+  trigger_threshold: 0.62
+  backend: realesrgan
+  model_name: RealESRGAN_x4plus
+  outscale: 4
+  tile: 256
+  denoise_strength: 0.5
+  allow_conventional_fallback: true
+
+consensus:
+  min_support: 2
+  similarity_threshold: 0.72
+  confidence_power: 2.0
+
+training:
+  model: yolo26n.pt
+  epochs: 80
+  image_size: 640
+  batch: -1
+  patience: 20
+  workers: 4
+  project: runs/detect
+  name: license_plate_yolo26n
+  device: auto
+  val_split: 0.15
+  test_split: 0.15

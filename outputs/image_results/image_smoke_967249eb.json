@@ -1,0 +1,80 @@
+{
+  "image": "C:\\Users\\vansh\\Downloads\\ANPR_Video_System\\anpr_build\\outputs\\web_uploads\\image_smoke_967249eb.jpg",
+  "detections": [
+    {
+      "plate": "18281",
+      "ocr_confidence": 0.47633494226934386,
+      "detection_confidence": 0.784608006477356,
+      "bbox": [
+        9,
+        627,
+        151,
+        671
+      ],
+      "support": 3,
+      "status": "recognized",
+      "enhancement_method": "not_needed",
+      "predictions": [
+        {
+          "text": "02HN418287",
+          "confidence": 0.14767591276026054,
+          "variant": "original"
+        },
+        {
+          "text": "KA",
+          "confidence": 0.47784475998036646,
+          "variant": "original_upscaled"
+        },
+        {
+          "text": "18281",
+          "confidence": 0.7431799161527017,
+          "variant": "original_upscaled"
+        },
+        {
+          "text": "02HN",
+          "confidence": 0.9481641054153442,
+          "variant": "original_upscaled"
+        },
+        {
+          "text": "KA",
+          "confidence": 0.7113034248424732,
+          "variant": "clahe"
+        },
+        {
+          "text": "18281",
+          "confidence": 0.6933815814531473,
+          "variant": "clahe"
+        },
+        {
+          "text": "02NN",
+          "confidence": 0.5343125058955724,
+          "variant": "clahe"
+        },
+        {
+          "text": "KA02NNL18281",
+          "confidence": 0.17565183524328878,
+          "variant": "sharpened"
+        },
+        {
+          "text": "00421826",
+          "confidence": 0.09917608825577805,
+          "variant": "adaptive"
+        },
+        {
+          "text": "KA02NN",
+          "confidence": 0.6692073270737026,
+          "variant": "otsu"
+        },
+        {
+          "text": "18281",
+          "confidence": 0.2571771313488426,
+          "variant": "otsu"
+        }
+      ],
+      "paths": {
+        "original_crop": "C:\\Users\\vansh\\Downloads\\ANPR_Video_System\\anpr_build\\outputs\\image_crops\\image_smoke_967249eb_plate_1.jpg",
+        "visualization": "C:\\Users\\vansh\\Downloads\\ANPR_Video_System\\anpr_build\\outputs\\image_visualizations\\image_smoke_967249eb_result.jpg"
+      }
+    }
+  ]
+}
